@@ -197,6 +197,22 @@ h2 {
   align-self: center;
 }
 
+.btn:hover {
+  background-color: #665f55;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.btn:hover .next-arr path {
+  stroke: #e1d4c9;
+  transition: transform 0.4s;
+}
+
+.btn:hover .prev-arr path {
+  stroke: #e1d4c9;
+  transition: transform 0.4s;
+}
+
 .prev-arr {
   margin-top: 20px;
 }
