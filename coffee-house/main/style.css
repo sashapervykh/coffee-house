@@ -4,11 +4,11 @@ html {
   font-family: "Inter", sans-serif;
   font-size: 72px;
   box-sizing: border-box;
+  color: #403f3d;
 }
 
 body {
   width: 1440px;
-
   margin: 0px auto;
   padding: 20px 40px 40px 40px;
   box-sizing: border-box;
@@ -166,4 +166,97 @@ h1 {
 .btn-link:hover .btn-line {
   transform: translate(-15px);
   transition: 0.4s;
+}
+
+.fav-coffee {
+  margin-top: 100px;
+}
+
+h2 {
+  margin: 0px;
+  font-size: 60px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.home-slider {
+  margin-top: 40px;
+  display: flex;
+}
+
+.btn {
+  margin-top: 10px;
+  margin-left: 3px;
+  display: flex;
+  border-color: #665f55;
+  width: 60px;
+  height: 60px;
+  border-radius: 100px;
+  border: 1px solid;
+  justify-content: center;
+  align-self: center;
+}
+
+.prev-arr {
+  margin-top: 20px;
+}
+
+.prod-wrapper {
+  width: 1152px;
+  margin-left: 41px;
+}
+
+.prod-card {
+  width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.coffee-img {
+  margin-top: 5px;
+  background-image: url(/assets/home/coffee-slider-1.png);
+  width: 480px;
+  height: 480px;
+  background-size: cover;
+}
+.coffee-name {
+  margin-top: 23px;
+}
+.coffee-font {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.description {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 150%;
+  color: #403f3d;
+}
+
+.coffee-price {
+  margin-top: 17px;
+}
+
+.next {
+  margin-left: 39px;
+}
+.next-arr {
+  margin-top: 20px;
+}
+
+.controls {
+  margin: 42px auto 0px auto;
+  width: 144px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.contr-line {
+  width: 37px;
+  border: 2px solid #c1b6ad;
+}
+
+.active-line {
+  border-color: #665f55;
 }
