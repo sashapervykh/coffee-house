@@ -276,3 +276,104 @@ h2 {
 .active-line {
   border-color: #665f55;
 }
+
+.about {
+  margin-top: 100px;
+}
+
+.about-title {
+  text-align: left;
+  line-height: 75px;
+}
+
+.about-photos {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 660px 660px;
+  row-gap: 40px;
+  grid-template-rows: 430px 120px 430px;
+  column-gap: 40px;
+}
+
+.photo {
+  background-color: cadetblue;
+}
+
+.about-1 {
+  grid-row-end: span 2;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.img-1 {
+  position: absolute;
+  top: -65px;
+  left: -32px;
+  transform: scale(1);
+  transition: 0.5s;
+}
+
+.img-1:hover {
+  transform: scale(0.93);
+  transition: 0.5s;
+}
+.about-3 {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.img-3 {
+  position: absolute;
+  top: -150px;
+  left: -32px;
+  transform: scale(1);
+  transition: 0.5s;
+}
+
+.img-3:hover {
+  transform: scale(0.93);
+  transition: 0.5s;
+}
+
+.about-4 {
+  border-radius: 20px;
+  background-color: #b0907a;
+  grid-row-end: span 2;
+  overflow: hidden;
+  position: relative;
+}
+
+.img-4 {
+  position: absolute;
+  top: -65px;
+  left: -32px;
+  transform: scale(1);
+  transition: 0.5s;
+}
+
+.img-4:hover {
+  transform: scale(0.93);
+  transition: 0.5s;
+}
+
+.about-2 {
+  border-radius: 20px;
+  background-color: #b0907a;
+  overflow: hidden;
+  position: relative;
+}
+
+.img-2 {
+  position: absolute;
+  top: -150px;
+  left: -32px;
+  transform: scale(1);
+  transition: 0.5s;
+}
+
+.img-2:hover {
+  transform: scale(0.93);
+  transition: 0.5s;
+}
