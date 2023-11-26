@@ -413,6 +413,21 @@ h2 {
   border-radius: 100px;
   border: 1px solid #665f55;
   display: flex;
+  transition: 2s;
+}
+
+.store-btn:hover {
+  background: #665f55;
+  transition: 2s;
+  cursor: pointer;
+}
+
+.store-btn:hover .icon-text {
+  color: #e1d4c9;
+  transition: transform 2s;
+}
+.store-btn:hover .icon-svg path {
+  fill: #e1d4c9;
 }
 
 .icon {
@@ -421,30 +436,30 @@ h2 {
   position: relative;
   margin-top: 13px;
   margin-left: 20px;
+  transition: 2s;
 }
 
-.google,
-.apple {
+.icon-svg {
   position: absolute;
   top: 0px;
+  transition: 2s;
 }
 
 .icon-text {
   margin-left: 8px;
+  color: #403f3d;
 }
 
 .icon-comment {
   line-height: 140%;
   font-weight: 600;
   font-size: 10px;
-  color: #403f3d;
   margin-bottom: 0px;
 }
 .app-name {
   line-height: 150%;
   font-weight: 600;
   font-size: 16px;
-  color: #403f3d;
   margin: 2px -1px;
 }
 
@@ -453,4 +468,113 @@ h2 {
   margin-left: 100px;
   width: 630px;
   height: 630px;
+}
+footer {
+  margin-top: 100px;
+  background-color: #665f55;
+  border-radius: 40px;
+  height: 450px;
+  display: flex;
+}
+
+.footer-wrapper {
+  display: flex;
+  margin-top: 100px;
+  margin-left: 100px;
+  justify-content: space-between;
+}
+
+.networks-wrapper {
+  width: 530px;
+}
+
+.motto-1 {
+  line-height: 125%;
+  font-size: 60px;
+  font-weight: 600;
+  color: #e1d4c9;
+}
+
+.motto-2 {
+  line-height: 125%;
+  font-size: 60px;
+  font-weight: 600;
+  color: #b0907a;
+  font-style: italic;
+}
+
+.networks {
+  margin-top: 40px;
+  width: 204px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.net-icons {
+  border: 1px solid #c1b6ad;
+  width: 60px;
+  height: 60px;
+  border-radius: 100px;
+  transition: 1s;
+  cursor: pointer;
+}
+
+.net-icon-wrapper {
+  position: relative;
+  margin: 18px 18px;
+}
+
+.net-svg {
+  position: absolute;
+}
+
+.net-icons:hover {
+  border: 1px solid #e1d4c9;
+  background-color: #e1d4c9;
+  transition: 1s;
+}
+
+.net-icons:hover .net-svg path {
+  stroke: #403f3d;
+  transition: 1s;
+}
+
+.contact-wrapper {
+  margin-left: 100px;
+  margin-top: 35px;
+}
+.contact-title {
+  font-size: 24px;
+  line-height: 125%;
+  font-weight: 600;
+  color: #e1d4c9;
+}
+
+.details-wrapper {
+  margin-top: 38px;
+}
+
+.contact-info {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.contact-link:hover {
+  cursor: pointer;
+}
+
+.contact-text {
+  font-size: 16px;
+  line-height: 150%;
+  font-weight: 600;
+  color: #e1d4c9;
+  margin-left: 30px;
+}
+
+.contact-icon {
+  position: relative;
+}
+
+.contact-svg {
+  position: absolute;
 }
