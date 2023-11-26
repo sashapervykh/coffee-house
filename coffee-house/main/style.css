@@ -377,3 +377,80 @@ h2 {
   transform: scale(0.93);
   transition: 0.5s;
 }
+
+.apps {
+  margin-top: 100px;
+  display: flex;
+}
+
+.apps-text {
+  width: 630px;
+}
+
+.apps-title {
+  margin-top: 144px;
+  text-align: left;
+  line-height: 75px;
+}
+
+.app-description {
+  font-size: 16px;
+  line-height: 150%;
+  color: #403f3d;
+  margin-top: 42px;
+}
+
+.apps-btn {
+  display: flex;
+  margin-top: 40px;
+  width: 420px;
+  justify-content: space-between;
+}
+
+.store-btn {
+  width: 200px;
+  height: 62px;
+  border-radius: 100px;
+  border: 1px solid #665f55;
+  display: flex;
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  margin-top: 13px;
+  margin-left: 20px;
+}
+
+.google,
+.apple {
+  position: absolute;
+  top: 0px;
+}
+
+.icon-text {
+  margin-left: 8px;
+}
+
+.icon-comment {
+  line-height: 140%;
+  font-weight: 600;
+  font-size: 10px;
+  color: #403f3d;
+  margin-bottom: 0px;
+}
+.app-name {
+  line-height: 150%;
+  font-weight: 600;
+  font-size: 16px;
+  color: #403f3d;
+  margin: 2px -1px;
+}
+
+.apps-img {
+  background-image: url(/assets/home/mobile-screens.png);
+  margin-left: 100px;
+  width: 630px;
+  height: 630px;
+}
