@@ -48,6 +48,12 @@ a {
   background-size: contain;
 }
 
+.logo-link {
+  display: block;
+  width: inherit;
+  height: inherit;
+}
+
 .menu {
   display: flex;
   height: 38px;
