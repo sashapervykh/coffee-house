@@ -104,6 +104,10 @@
   transition: 0.5s;
 }
 
+.menu-item:hover {
+  cursor: pointer;
+}
+
 .menu-item:hover .coffee-1 {
   transform: scale(0.93);
   transition: 0.5s;
