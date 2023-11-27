@@ -206,12 +206,12 @@ h2 {
 .btn:hover {
   background-color: #665f55;
   cursor: pointer;
-  transition: transform 0.4s;
+  transition: 0.5s;
 }
 
 .btn:hover .next-arr path {
   stroke: #e1d4c9;
-  transition: transform 0.4s;
+  transition: 0.5s;
 }
 
 .btn:hover .prev-arr path {
