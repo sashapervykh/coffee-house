@@ -1,0 +1,390 @@
+@media (max-width: 1420px) {
+  .about-photos {
+    grid-template-columns: 48% 48%;
+  }
+
+  .apps-text {
+    width: 50%;
+  }
+
+  .apps-img {
+    margin-left: 3%;
+    width: 50%;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (max-width: 1360px) {
+  ul {
+    margin-left: clamp(30px, 15vw, 350px);
+    margin-right: clamp(30px, 15vw, 350px);
+  }
+
+  .hero_wrapper {
+    background-position: 50% 0px;
+  }
+
+  .hero-text {
+    margin-left: 8%;
+  }
+
+  .prod-wrapper {
+    max-width: 1152px;
+    width: fit-content;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  h2 {
+    line-height: 125%;
+  }
+
+  .coffee-img {
+    background-position: 0px -5px;
+  }
+
+  .coffee-name {
+    margin-top: 15px;
+  }
+
+  .description {
+    margin-top: 17px;
+  }
+
+  .img-3,
+  .img-4 {
+    left: -15%;
+  }
+
+  .apps-img {
+    margin-left: 0%;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 1222px) {
+  .about-photos {
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+    grid-template-columns: minmax(348px, 688px);
+    grid-template-rows: 590px 590px;
+  }
+
+  .about-1,
+  .about-4 {
+    grid-row-end: auto;
+  }
+
+  .about-3,
+  .about-2 {
+    display: none;
+  }
+
+  .img-4 {
+    left: -32px;
+  }
+  .apps {
+    flex-direction: column;
+  }
+
+  .apps-text {
+    width: 100%;
+  }
+
+  .apps-title {
+    margin-top: 0px;
+  }
+
+  .apps-img {
+    margin-top: 100px;
+    margin-left: 0px;
+    width: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  footer {
+    height: fit-content;
+  }
+
+  .footer-wrapper {
+    margin-left: 8vw;
+    justify-content: space-around;
+  }
+
+  .networks {
+    margin-bottom: 100px;
+  }
+
+  .networks-wrapper {
+    width: 50%;
+  }
+
+  .contact-wrapper {
+    margin-left: 8vw;
+    margin-right: 30px;
+  }
+}
+
+@media (max-width: 931px) {
+}
+
+@media (max-width: 931px) {
+  ul {
+    display: none;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .menu-btn {
+    position: absolute;
+    right: 39px;
+    top: 27px;
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 100px;
+    border: 1px solid #665f55;
+    padding-top: 16px;
+    box-sizing: border-box;
+  }
+
+  .menu-btn_line {
+    margin: auto;
+    display: block;
+    width: 16px;
+    border: 1px solid #665f55;
+  }
+
+  .line-2 {
+    margin-top: 6px;
+  }
+
+  .hero-text {
+    margin-left: 60px;
+  }
+
+  .icon-place {
+    opacity: 1;
+    top: 17px;
+    left: 118px;
+  }
+
+  .btn-line {
+    margin-left: 63px;
+  }
+  .btn {
+    margin-top: 0px;
+    margin-left: 0px;
+  }
+
+  .img-1,
+  .img-4 {
+    left: -20px;
+  }
+}
+
+@media (max-width: 822px) {
+  .footer-wrapper {
+    flex-direction: column;
+  }
+
+  .networks-wrapper {
+    width: 100%;
+  }
+
+  .contact-wrapper {
+    width: 100%;
+    margin-left: 0px;
+    margin-top: 0px;
+    margin-bottom: 85px;
+  }
+}
+
+@media (max-width: 688px) {
+  .hero_wrapper {
+    height: 552px;
+  }
+
+  .hero-text {
+    width: auto;
+    margin-right: 16px;
+    padding-top: 60px;
+    margin-left: 5%;
+  }
+
+  h1 {
+    font-size: 42px;
+    line-height: 115%;
+  }
+
+  .btn {
+    display: none;
+  }
+
+  .prod-card {
+    margin-top: -5px;
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .coffee-img {
+    max-width: 480px;
+    width: 100%;
+    min-height: 348px;
+    max-height: 480px;
+    height: 50vw;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  h2 {
+    font-size: 32px;
+    line-height: 125%;
+  }
+
+  .about-title {
+    line-height: 125%;
+  }
+
+  .coffee-name {
+    margin-top: 20px;
+  }
+
+  .description {
+    margin-top: 17px;
+  }
+
+  .img-1,
+  .img-4 {
+    left: -13%;
+  }
+
+  .apps-title {
+    line-height: 125%;
+  }
+
+  .apps-img {
+    height: 348px;
+    margin-top: 40px;
+  }
+
+  .motto-1,
+  .motto-2 {
+    font-size: 32px;
+  }
+
+  .footer-wrapper,
+  .networks {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .motto-1,
+  .motto-2,
+  .contact-title {
+    text-align: center;
+  }
+
+  .contact-info {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .menu-btn {
+    right: 16px;
+  }
+
+  .hero-text {
+    margin-left: 16px;
+  }
+
+  .icon-place {
+    top: 15px;
+    left: 116px;
+  }
+
+  .btn-line {
+    margin-top: 14px;
+  }
+
+  .img-1,
+  .img-4 {
+    left: -23%;
+  }
+}
+
+@media (max-width: 495px) {
+  .img-1 {
+    left: -40%;
+  }
+
+  .img-4 {
+    left: -40%;
+  }
+
+  .apps-btn {
+    width: fit-content;
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .store-btn {
+    margin-top: 20px;
+  }
+
+  .apps-img {
+  }
+}
+
+@media (max-width: 390px) {
+  .img-1 {
+    left: -55%;
+  }
+
+  .img-4 {
+    left: -55%;
+  }
+
+  .footer-wrapper {
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 60px;
+  }
+  .networks {
+    margin-left: 0px;
+    margin-bottom: 40px;
+  }
+
+  .motto-1,
+  .motto-2,
+  .contact-title {
+    text-align: left;
+  }
+
+  .contact-info {
+    width: fit-content;
+    margin-left: 0px;
+  }
+
+  .new-para {
+    display: none;
+  }
+
+  .contact-wrapper {
+    margin-bottom: 45px;
+  }
+}
