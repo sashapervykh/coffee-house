@@ -93,7 +93,7 @@
     margin-left: auto;
     margin-right: auto;
     width: fit-content;
-    grid-template-columns: minmax(348px, 688px);
+    grid-template-columns: minmax(348px, 660px);
     grid-template-rows: 590px 590px;
   }
 

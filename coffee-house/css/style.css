@@ -92,11 +92,6 @@ a {
   transition: transform 0.4s;
 }
 
-.underline:hover:before {
-  transform: scaleX(1);
-  transition: transform 0.4s;
-}
-
 .hero_wrapper {
   background-image: url(../assets/home/img-hero.jpg);
   height: 644px;
@@ -171,16 +166,6 @@ h1 {
   background-size: contain;
 }
 
-.btn-link:hover .icon-place {
-  opacity: 1;
-  transition: 0.4s;
-}
-
-.btn-link:hover .btn-line {
-  transform: translate(-15px);
-  transition: 0.4s;
-}
-
 .fav-coffee {
   margin-top: 100px;
 }
@@ -208,22 +193,6 @@ h2 {
   border: 1px solid;
   justify-content: center;
   align-self: center;
-}
-
-.btn:hover {
-  background-color: #665f55;
-  cursor: pointer;
-  transition: 0.5s;
-}
-
-.btn:hover .next-arr path {
-  stroke: #e1d4c9;
-  transition: 0.5s;
-}
-
-.btn:hover .prev-arr path {
-  stroke: #e1d4c9;
-  transition: transform 0.4s;
 }
 
 .prev-arr {
@@ -327,10 +296,6 @@ h2 {
   transition: 0.5s;
 }
 
-.img-1:hover {
-  transform: scale(0.93);
-  transition: 0.5s;
-}
 .about-3 {
   border-radius: 20px;
   overflow: hidden;
@@ -342,11 +307,6 @@ h2 {
   top: -150px;
   left: -32px;
   transform: scale(1);
-  transition: 0.5s;
-}
-
-.img-3:hover {
-  transform: scale(0.93);
   transition: 0.5s;
 }
 
@@ -366,11 +326,6 @@ h2 {
   transition: 0.5s;
 }
 
-.img-4:hover {
-  transform: scale(0.93);
-  transition: 0.5s;
-}
-
 .about-2 {
   border-radius: 20px;
   background-color: #b0907a;
@@ -383,11 +338,6 @@ h2 {
   top: -150px;
   left: -32px;
   transform: scale(1);
-  transition: 0.5s;
-}
-
-.img-2:hover {
-  transform: scale(0.93);
   transition: 0.5s;
 }
 
@@ -427,20 +377,6 @@ h2 {
   border: 1px solid #665f55;
   display: flex;
   transition: 2s;
-}
-
-.store-btn:hover {
-  background: #665f55;
-  transition: 2s;
-  cursor: pointer;
-}
-
-.store-btn:hover .icon-text {
-  color: #e1d4c9;
-  transition: transform 2s;
-}
-.store-btn:hover .icon-svg path {
-  fill: #e1d4c9;
 }
 
 .icon {
@@ -541,17 +477,6 @@ footer {
   position: absolute;
 }
 
-.net-icons:hover {
-  border: 1px solid #e1d4c9;
-  background-color: #e1d4c9;
-  transition: 1s;
-}
-
-.net-icons:hover .net-svg path {
-  stroke: #403f3d;
-  transition: 1s;
-}
-
 .contact-wrapper {
   margin-left: 100px;
   margin-top: 35px;
@@ -572,10 +497,6 @@ footer {
   margin-bottom: 20px;
 }
 
-.contact-link:hover {
-  cursor: pointer;
-}
-
 .contact-text {
   font-size: 16px;
   line-height: 150%;
@@ -590,4 +511,22 @@ footer {
 
 .contact-svg {
   position: absolute;
+}
+
+.contact-link {
+  position: relative;
+  transform: scaleX(1);
+  width: fit-content;
+}
+
+.contact-link:before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background-color: #e1d4c9;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transform: scaleX(0);
+  transition: transform 0.4s;
 }
