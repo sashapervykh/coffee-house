@@ -79,6 +79,11 @@
     cursor: pointer;
   }
 
+  .contact-link:hover:before {
+    transform: scaleX(1);
+    transition: transform 0.4s;
+  }
+
   .menu-type:hover {
     background-color: #665f55;
     color: #e1d4c9;
