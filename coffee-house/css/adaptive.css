@@ -1,3 +1,19 @@
+@media (max-width: 1420px) {
+  .about-photos {
+    grid-template-columns: 48% 48%;
+  }
+
+  .apps-text {
+    width: 50%;
+  }
+
+  .apps-img {
+    margin-left: 3%;
+    width: 50%;
+    background-repeat: no-repeat;
+  }
+}
+
 @media (max-width: 1360px) {
   ul {
     margin-left: clamp(30px, 15vw, 350px);
@@ -34,6 +50,63 @@
   .description {
     margin-top: 17px;
   }
+
+  .img-3,
+  .img-4 {
+    left: -15%;
+  }
+
+  .apps-img {
+    margin-left: 0%;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 1222px) {
+  .about-photos {
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+    grid-template-columns: minmax(348px, 688px);
+    grid-template-rows: 590px 590px;
+  }
+
+  .about-1,
+  .about-4 {
+    grid-row-end: auto;
+  }
+
+  .about-3,
+  .about-2 {
+    display: none;
+  }
+
+  .img-4 {
+    left: -32px;
+  }
+  .apps {
+    flex-direction: column;
+  }
+
+  .apps-text {
+    width: 100%;
+  }
+
+  .apps-title {
+    margin-top: 0px;
+  }
+
+  .apps-img {
+    margin-top: 100px;
+    margin-left: 0px;
+    width: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (max-width: 931px) {
 }
 
 @media (max-width: 931px) {
@@ -86,6 +159,11 @@
     margin-top: 0px;
     margin-left: 0px;
   }
+
+  .img-1,
+  .img-4 {
+    left: -20px;
+  }
 }
 
 @media (max-width: 688px) {
@@ -131,12 +209,30 @@
     line-height: 125%;
   }
 
+  .about-title {
+    line-height: 125%;
+  }
+
   .coffee-name {
     margin-top: 20px;
   }
 
   .description {
     margin-top: 17px;
+  }
+
+  .img-1,
+  .img-4 {
+    left: -13%;
+  }
+
+  .apps-title {
+    line-height: 125%;
+  }
+
+  .apps-img {
+    height: 348px;
+    margin-top: 40px;
   }
 }
 
@@ -161,5 +257,43 @@
 
   .btn-line {
     margin-top: 14px;
+  }
+
+  .img-1,
+  .img-4 {
+    left: -23%;
+  }
+}
+
+@media (max-width: 495px) {
+  .img-1 {
+    left: -40%;
+  }
+
+  .img-4 {
+    left: -40%;
+  }
+
+  .apps-btn {
+    width: fit-content;
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .store-btn {
+    margin-top: 20px;
+  }
+
+  .apps-img {
+  }
+}
+
+@media (max-width: 390px) {
+  .img-1 {
+    left: -55%;
+  }
+
+  .img-4 {
+    left: -55%;
   }
 }
