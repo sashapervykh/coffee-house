@@ -366,6 +366,7 @@
   }
   .networks {
     margin-left: 0px;
+    margin-bottom: 40px;
   }
 
   .motto-1,
@@ -377,5 +378,13 @@
   .contact-info {
     width: fit-content;
     margin-left: 0px;
+  }
+
+  .new-para {
+    display: none;
+  }
+
+  .contact-wrapper {
+    margin-bottom: 45px;
   }
 }
