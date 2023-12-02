@@ -104,6 +104,28 @@
     background-position: center;
     background-repeat: no-repeat;
   }
+
+  footer {
+    height: fit-content;
+  }
+
+  .footer-wrapper {
+    margin-left: 8vw;
+    justify-content: space-around;
+  }
+
+  .networks {
+    margin-bottom: 100px;
+  }
+
+  .networks-wrapper {
+    width: 50%;
+  }
+
+  .contact-wrapper {
+    margin-left: 8vw;
+    margin-right: 30px;
+  }
 }
 
 @media (max-width: 931px) {
@@ -163,6 +185,23 @@
   .img-1,
   .img-4 {
     left: -20px;
+  }
+}
+
+@media (max-width: 822px) {
+  .footer-wrapper {
+    flex-direction: column;
+  }
+
+  .networks-wrapper {
+    width: 100%;
+  }
+
+  .contact-wrapper {
+    width: 100%;
+    margin-left: 0px;
+    margin-top: 0px;
+    margin-bottom: 85px;
   }
 }
 
@@ -234,6 +273,29 @@
     height: 348px;
     margin-top: 40px;
   }
+
+  .motto-1,
+  .motto-2 {
+    font-size: 32px;
+  }
+
+  .footer-wrapper,
+  .networks {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .motto-1,
+  .motto-2,
+  .contact-title {
+    text-align: center;
+  }
+
+  .contact-info {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 @media (max-width: 560px) {
@@ -295,5 +357,25 @@
 
   .img-4 {
     left: -55%;
+  }
+
+  .footer-wrapper {
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 60px;
+  }
+  .networks {
+    margin-left: 0px;
+  }
+
+  .motto-1,
+  .motto-2,
+  .contact-title {
+    text-align: left;
+  }
+
+  .contact-info {
+    width: fit-content;
+    margin-left: 0px;
   }
 }
