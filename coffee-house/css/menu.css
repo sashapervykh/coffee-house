@@ -64,18 +64,6 @@
   background-color: #e1d4c9;
 }
 
-.menu-type:hover {
-  background-color: #665f55;
-  color: #e1d4c9;
-  transition: 0.4s;
-  cursor: pointer;
-}
-
-.menu-type:hover .menu-type_icon {
-  background-color: #e1d4c9;
-  transition: 0.4s;
-}
-
 .menu-wrapper {
   margin-top: 40px;
   display: grid;
@@ -104,15 +92,6 @@
   transition: 0.5s;
 }
 
-.menu-item:hover {
-  cursor: pointer;
-}
-
-.menu-item:hover .coffee-1 {
-  transform: scale(0.93);
-  transition: 0.5s;
-}
-
 .item-text {
   width: 270px;
   margin-left: 20px;
@@ -138,4 +117,8 @@
   line-height: 150%;
   font-size: 16px;
   margin-bottom: 12px;
+}
+
+.circle-btn {
+  display: none;
 }
