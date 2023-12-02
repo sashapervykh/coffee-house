@@ -312,7 +312,7 @@ h2 {
 
 .about-4 {
   border-radius: 20px;
-  background-color: #b0907a;
+
   grid-row-end: span 2;
   overflow: hidden;
   position: relative;

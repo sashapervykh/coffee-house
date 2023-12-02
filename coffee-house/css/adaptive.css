@@ -278,6 +278,14 @@
     column-gap: 40px;
     row-gap: 40px;
   }
+
+  .about-photos {
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+    grid-template-columns: minmax(348px, 688px);
+    grid-template-rows: 590px 590px;
+  }
 }
 
 @media (max-width: 739px) {
