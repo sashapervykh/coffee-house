@@ -3,6 +3,14 @@
     margin-left: clamp(30px, 15vw, 350px);
     margin-right: clamp(30px, 15vw, 350px);
   }
+
+  .hero_wrapper {
+    background-position: 50% 0px;
+  }
+
+  .hero-text {
+    margin-left: 8%;
+  }
 }
 
 @media (max-width: 931px) {
@@ -37,6 +45,38 @@
   .line-2 {
     margin-top: 6px;
   }
+
+  .hero-text {
+    margin-left: 60px;
+  }
+
+  .icon-place {
+    opacity: 1;
+    top: 17px;
+    left: 118px;
+  }
+
+  .btn-line {
+    margin-left: 63px;
+  }
+}
+
+@media (max-width: 688px) {
+  .hero_wrapper {
+    height: 552px;
+  }
+
+  .hero-text {
+    width: auto;
+    margin-right: 16px;
+    padding-top: 60px;
+    margin-left: 5%;
+  }
+
+  h1 {
+    font-size: 42px;
+    line-height: 115%;
+  }
 }
 
 @media (max-width: 560px) {
@@ -47,5 +87,18 @@
 
   .menu-btn {
     right: 16px;
+  }
+
+  .hero-text {
+    margin-left: 16px;
+  }
+
+  .icon-place {
+    top: 15px;
+    left: 116px;
+  }
+
+  .btn-line {
+    margin-top: 14px;
   }
 }
