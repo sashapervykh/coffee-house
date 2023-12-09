@@ -304,8 +304,30 @@
     border: 1px solid #665f55;
   }
 
+  .line__crossed {
+    margin-top: 5px;
+  }
+
+  .line-1 {
+    transform: rotate(0deg);
+    transition: transform 0.5s;
+  }
+
+  .line-1_crossed {
+    transform: rotate(45deg);
+    transition: transform 0.5s;
+  }
+
   .line-2 {
     margin-top: 6px;
+    transform: rotate(0deg);
+    transition: transform 0.5s;
+  }
+
+  .line-2_crossed {
+    margin-top: -2px;
+    transform: rotate(-45deg);
+    transition: transform 0.5s;
   }
 }
 */ @media (max-width: 739px) {
@@ -523,6 +545,10 @@
   .menu-options {
     width: 100%;
   }
+
+  .menu-link {
+    margin-top: clamp(10px, 11.5vh, 130px);
+  }
 }
 
 @media (max-width: 370px) {
@@ -533,5 +559,11 @@
   .about-photos {
     width: 100%;
     grid-template-columns: auto;
+  }
+}
+
+@media (max-height: 760px) {
+  .burger-text {
+    margin-top: 10px;
   }
 }

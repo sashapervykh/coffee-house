@@ -12,6 +12,11 @@ body {
   margin: 0px auto;
   padding: 20px 40px 40px 40px;
   box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.burger-body {
+  overflow: hidden;
 }
 
 .basic-text {
@@ -90,6 +95,45 @@ a {
   bottom: -5px;
   transform: scaleX(0);
   transition: transform 0.4s;
+}
+
+.burger-menu {
+  margin-top: 20px;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  top: 80px;
+  left: 0px;
+  width: 100vw;
+  height: 100vh;
+  background-color: #e1d4c9;
+  transform: translateX(100%);
+  transition: transform 0.5s;
+  z-index: 10;
+}
+
+.burger-menu__active {
+  transform: translateX(0);
+  transition: transform 0.5s;
+}
+
+.burger-text {
+  margin-top: clamp(10px, 13.6vh, 60px);
+  margin-left: auto;
+  margin-right: auto;
+  color: #403f3d;
+  font-size: 32px;
+  line-height: 125%;
+  font-weight: 600;
+  display: flex;
+}
+
+.menu-link {
+  margin-top: clamp(10px, 10vh, 100px);
+}
+
+.burger-svg {
+  margin-left: 20px;
 }
 
 .hero_wrapper {

@@ -30,6 +30,11 @@
   padding-bottom: 4px;
 }
 
+.chosen-burger {
+  border-bottom: 2px solid #403f3d;
+  padding-bottom: 4px;
+}
+
 .menu-type_icon {
   width: 30px;
   height: 30px;
