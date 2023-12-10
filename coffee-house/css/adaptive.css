@@ -202,6 +202,10 @@
   .img-4 {
     left: -20px;
   }
+
+  .modal-btn {
+    margin-top: 8px;
+  }
 }
 
 @media (max-width: 822px) {
@@ -326,7 +330,8 @@
     left: 17px;
   }
 }
-*/ @media (max-width: 739px) {
+
+@media (max-width: 739px) {
   .menu-wrapper {
     margin-right: auto;
     margin-left: auto;
@@ -339,6 +344,20 @@
   .menu-item {
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .modal-img {
+    display: none;
+  }
+
+  .modal-wrapper {
+    min-width: 342px;
+    width: 90%;
+  }
+
+  .modal-text {
+    padding-left: 0px;
+    margin-top: 18px;
   }
 }
 

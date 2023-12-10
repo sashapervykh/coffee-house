@@ -11,6 +11,9 @@ let menuType = document.querySelectorAll(".menu-type");
 let menuGrid = document.getElementById("menuGrid");
 let loadBtn = document.querySelector(".circle-btn");
 let openedMenu = false;
+let sizes = ["S", "M", "L"];
+let indexes = [1, 2, 3];
+let menuItems = document.querySelectorAll(".menu-item");
 
 menuBtn.addEventListener("click", () => {
   burgerMenu.classList.toggle("burger-menu__active");
@@ -59,6 +62,8 @@ function createMenuItem(parent, type, list, number) {
   itemPrice.classList.add("item-price");
   itemText.appendChild(itemPrice);
   itemPrice.innerText = list[number].price;
+  menuItems = document.querySelectorAll(".menu-item");
+  // createSpecificModal(menuItems);
 }
 
 menuType.forEach((elem) => {
@@ -117,6 +122,8 @@ menuType.forEach((elem) => {
     }
 
     openedMenu = false;
+    menuItems = document.querySelectorAll(".menu-item");
+    createSpecificModal(menuItems);
   });
 });
 
@@ -141,7 +148,6 @@ loadBtn.addEventListener("click", () => {
   if (hiddenItems.length > 0) {
     for (let i = 0; i < hiddenItems.length; i++) {
       hiddenItems[i].classList.remove("menu-item_hidden");
-      console.log(1);
     }
   } else {
     for (let i = list.length - amountOfElements - 1; i < list.length; i++) {
@@ -150,6 +156,9 @@ loadBtn.addEventListener("click", () => {
   }
 
   openedMenu = true;
+
+  menuItems = document.querySelectorAll(".menu-item");
+  createSpecificModal(menuItems);
 });
 
 function changeWithResize() {
@@ -189,8 +198,161 @@ function changeWithResize() {
       loadBtn.classList.add("circle-btn");
     }
   }
+
+  menuItems = document.querySelectorAll(".menu-item");
 }
 
 window.onresize = changeWithResize;
 
-console.log(menuType);
+function createModalBtn(parent, list, section, index, tab) {
+  for (let i = 0; i < 3; i++) {
+    let btn = document.createElement("div");
+    btn.classList.add("modal-btn");
+    parent.appendChild(btn);
+    let modalIdx = document.createElement("div");
+    modalIdx.classList.add("modal-idx");
+    modalIdx.innerText = tab[i];
+
+    btn.appendChild(modalIdx);
+    let modalBtnText = document.createElement("div");
+    modalBtnText.classList.add("modal-btn_text");
+    if (section === "sizes") {
+      modalBtnText.innerText =
+        list[index][`${section}`][tab[i].toLowerCase()]["size"];
+    } else {
+      modalBtnText.innerText = list[index][`${section}`][tab[i] - 1]["name"];
+    }
+    btn.appendChild(modalBtnText);
+    if (tab[i] === "S") {
+      modalIdx.classList.add("modal-active-svg");
+      modalBtnText.classList.add("modal-active-txt");
+      btn.classList.add("modal-active");
+    }
+  }
+}
+
+function createModal(type, index) {
+  let list;
+  switch (type) {
+    case "coffee":
+      list = coffeeList;
+      break;
+    case "tea":
+      list = teaList;
+      break;
+    case "dessert":
+      list = dessertsList;
+  }
+
+  let darkBack = document.createElement("div");
+  darkBack.classList.add("dark-back");
+  body.appendChild(darkBack);
+
+  let modalWrapper = document.createElement("div");
+  modalWrapper.classList.add("modal-wrapper");
+  darkBack.appendChild(modalWrapper);
+
+  let modalIMG = document.createElement("img");
+  modalIMG.classList.add("modal-img");
+  modalIMG.src = `./assets/menu/${type}-${index + 1}.png`;
+  modalWrapper.appendChild(modalIMG);
+
+  let modalText = document.createElement("div");
+  modalText.classList.add("modal-text");
+  modalWrapper.appendChild(modalText);
+
+  let modalName = document.createElement("div");
+  modalName.classList.add("modal-big");
+  modalName.innerText = list[index].name;
+  modalText.appendChild(modalName);
+
+  let modalDescription = document.createElement("div");
+  modalDescription.classList.add("modal-mid");
+  modalDescription.innerText = list[index].description;
+  modalText.appendChild(modalDescription);
+  modalDescription.style.marginTop = "10px";
+
+  let sizeTitle = document.createElement("div");
+  sizeTitle.classList.add("modal-mrg");
+  sizeTitle.classList.add("modal-mid");
+  sizeTitle.innerText = "Size";
+  modalText.appendChild(sizeTitle);
+
+  let sizeWrapper = document.createElement("div");
+  sizeWrapper.classList.add("size-wrapper");
+  modalText.appendChild(sizeWrapper);
+
+  createModalBtn(sizeWrapper, list, "sizes", index, sizes);
+
+  let additivesTitle = document.createElement("div");
+  additivesTitle.classList.add("modal-mrg");
+  additivesTitle.classList.add("modal-mid");
+  additivesTitle.innerText = "Additives";
+  modalText.appendChild(additivesTitle);
+
+  let additivesWrapper = document.createElement("div");
+  additivesWrapper.classList.add("additives-wrapper");
+  modalText.appendChild(additivesWrapper);
+  createModalBtn(additivesWrapper, list, "additives", index, indexes);
+
+  let totalPrice = document.createElement("div");
+  totalPrice.classList.add("total-price");
+  totalPrice.classList.add("modal-mrg");
+  modalText.appendChild(totalPrice);
+
+  let totalTitle = document.createElement("div");
+  totalTitle.classList.add("modal-big");
+  totalTitle.innerText = "Total:";
+  totalPrice.appendChild(totalTitle);
+
+  let price = document.createElement("div");
+  price.classList.add("modal-big");
+  price.innerText = "$" + list[index].price;
+  totalPrice.appendChild(price);
+
+  let modalInfo = document.createElement("div");
+  modalInfo.classList.add("modal-info");
+  modalInfo.classList.add("modal-mrg");
+  modalText.appendChild(modalInfo);
+
+  let modalSvg = document.createElement("img");
+  modalSvg.classList.add("modal-svg");
+  modalSvg.src = "../assets/menu/info-empty.svg";
+  modalInfo.appendChild(modalSvg);
+
+  let infoText = document.createElement("div");
+  infoText.classList.add("info-text");
+  infoText.innerText =
+    "The cost is not final. Download our mobile app to see the final price and place your order. Earn loyalty points and enjoy your favorite coffee with up to 20% discount.";
+  modalInfo.appendChild(infoText);
+
+  let closeBtn = document.createElement("div");
+  closeBtn.classList.add("close-btn");
+  closeBtn.classList.add("modal-mrg");
+  closeBtn.innerText = "Close";
+  modalText.appendChild(closeBtn);
+
+  darkBack.addEventListener("click", () => {
+    darkBack.classList.add("hidden-modal");
+    body.classList.remove("burger-body");
+  });
+
+  closeBtn.addEventListener("click", () => {
+    darkBack.classList.add("hidden-modal");
+    body.classList.remove("burger-body");
+  });
+}
+
+function createSpecificModal() {
+  let elements = document.querySelectorAll(".menu-item");
+  elements.forEach((elem) => {
+    elem.addEventListener("click", () => {
+      body.classList.add("burger-body");
+      let type = document.querySelector(".active").innerText.toLowerCase();
+      let index = Array.from(elements).indexOf(elem);
+      createModal(type, index);
+    });
+  });
+}
+
+createSpecificModal();
