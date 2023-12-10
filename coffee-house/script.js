@@ -222,8 +222,10 @@ function createModalBtn(parent, list, section, index, tab) {
     if (section === "sizes") {
       modalBtnText.innerText =
         list[index][`${section}`][tab[i].toLowerCase()]["size"];
+      btn.classList.add("sizes");
     } else {
       modalBtnText.innerText = list[index][`${section}`][tab[i] - 1]["name"];
+      btn.classList.add("additives");
     }
     btn.appendChild(modalBtnText);
     if (tab[i] === "S") {
@@ -232,6 +234,79 @@ function createModalBtn(parent, list, section, index, tab) {
       btn.classList.add("modal-active");
     }
   }
+}
+
+function chooseSize(listOfButtons, list, index, price) {
+  listOfButtons.forEach((elem) => {
+    elem.addEventListener("click", () => {
+      if (!elem.classList.contains("modal-active")) {
+        let totalSum = Number(price.innerText.substring(1));
+
+        document
+          .querySelector(".modal-active")
+          .classList.remove("modal-active");
+        let prevOption = document
+          .querySelector(".modal-active-svg")
+          .innerText.toLowerCase();
+        let deducted = Number(list[index]["sizes"][prevOption]["add-price"]);
+        totalSum -= deducted;
+        document
+          .querySelector(".modal-active-svg")
+          .classList.remove("modal-active-svg");
+        document
+          .querySelector(".modal-active-txt")
+          .classList.remove("modal-active-txt");
+        elem.classList.add("modal-active");
+        elem.querySelector(".modal-idx").classList.add("modal-active-svg");
+        elem.querySelector(".modal-btn_text").classList.add("modal-active-txt");
+        let chosenOption = elem
+          .querySelector(".modal-idx")
+          .innerText.toLowerCase();
+        totalSum += Number(list[index]["sizes"][chosenOption]["add-price"]);
+
+        price.innerText = `$` + totalSum;
+        if (price.innerText.length == 2) {
+          price.innerText = price.innerText + ".00";
+        } else if (price.innerText.length == 4) {
+          price.innerText = price.innerText + "0";
+        }
+      }
+    });
+  });
+}
+
+function chooseAdditives(listOfButtons, list, index, price) {
+  listOfButtons.forEach((elem) => {
+    elem.addEventListener("click", () => {
+      let totalSum = Number(price.innerText.substring(1));
+      if (!elem.classList.contains("modal-active")) {
+        elem.classList.add("modal-active");
+        elem.querySelector(".modal-idx").classList.add("modal-active-svg");
+        elem.querySelector(".modal-btn_text").classList.add("modal-active-txt");
+        let chosenOption =
+          Number(elem.querySelector(".modal-idx").innerText) - 1;
+        totalSum += Number(list[index]["additives"][chosenOption]["add-price"]);
+
+        price.innerText = `$` + totalSum;
+      } else {
+        elem.classList.remove("modal-active");
+        elem.querySelector(".modal-idx").classList.remove("modal-active-svg");
+        elem
+          .querySelector(".modal-btn_text")
+          .classList.remove("modal-active-txt");
+        let chosenOption =
+          Number(elem.querySelector(".modal-idx").innerText) - 1;
+        totalSum -= Number(list[index]["additives"][chosenOption]["add-price"]);
+
+        price.innerText = `$` + totalSum;
+      }
+      if (price.innerText.length == 2) {
+        price.innerText = price.innerText + ".00";
+      } else if (price.innerText.length == 4) {
+        price.innerText = price.innerText + "0";
+      }
+    });
+  });
 }
 
 function createModal(type, index) {
@@ -335,23 +410,24 @@ function createModal(type, index) {
   closeBtn.innerText = "Close";
   modalText.appendChild(closeBtn);
 
-  /* darkBack.addEventListener("click", () => {
-    darkBack.classList.add("hidden-modal");
-    body.classList.remove("burger-body");
-  }); */
-
   darkBack.addEventListener("click", (item) => {
     const clickOnModal = item.composedPath().includes(modalWrapper);
     if (!clickOnModal) {
-      darkBack.classList.add("hidden-modal");
+      body.removeChild(darkBack);
       body.classList.remove("burger-body");
     }
   });
 
   closeBtn.addEventListener("click", () => {
-    darkBack.classList.add("hidden-modal");
+    body.removeChild(darkBack);
     body.classList.remove("burger-body");
   });
+
+  let listOfSizes = document.querySelectorAll(".sizes");
+  chooseSize(listOfSizes, list, index, price);
+
+  let listOfAdditives = document.querySelectorAll(".additives");
+  chooseAdditives(listOfAdditives, list, index, price);
 }
 
 function createSpecificModal() {
