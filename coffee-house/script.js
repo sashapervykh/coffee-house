@@ -395,7 +395,7 @@ function createModal(type, index) {
 
   let modalSvg = document.createElement("img");
   modalSvg.classList.add("modal-svg");
-  modalSvg.src = "../assets/menu/info-empty.svg";
+  modalSvg.src = "./assets/menu/info-empty.svg";
   modalInfo.appendChild(modalSvg);
 
   let infoText = document.createElement("div");
@@ -443,3 +443,7 @@ function createSpecificModal() {
 }
 
 createSpecificModal();
+
+window.addEventListener("click", () => {
+  console.log(1);
+});
