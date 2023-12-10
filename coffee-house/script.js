@@ -335,9 +335,17 @@ function createModal(type, index) {
   closeBtn.innerText = "Close";
   modalText.appendChild(closeBtn);
 
-  darkBack.addEventListener("click", () => {
+  /* darkBack.addEventListener("click", () => {
     darkBack.classList.add("hidden-modal");
     body.classList.remove("burger-body");
+  }); */
+
+  darkBack.addEventListener("click", (item) => {
+    const clickOnModal = item.composedPath().includes(modalWrapper);
+    if (!clickOnModal) {
+      darkBack.classList.add("hidden-modal");
+      body.classList.remove("burger-body");
+    }
   });
 
   closeBtn.addEventListener("click", () => {
