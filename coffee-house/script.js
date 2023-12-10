@@ -33,10 +33,13 @@ burgerLink.forEach((elem) => {
   });
 });
 
-function createMenuItem(parent, type, list, number) {
+function createMenuItem(parent, type, list, number, hidden) {
   let menuItem = document.createElement("div");
   menuItem.classList.add("menu-item");
   parent.appendChild(menuItem);
+  if (hidden) {
+    menuItem.classList.add("menu-item_hidden");
+  }
   let itemPhoto = document.createElement("div");
   itemPhoto.classList.add("item-photo");
   menuItem.appendChild(itemPhoto);
@@ -90,15 +93,19 @@ menuType.forEach((elem) => {
         list = dessertsList;
     }
 
-    let amountOfElements;
+    /* let amountOfElements;
     if (window.innerWidth <= 768) {
       amountOfElements = 4;
     } else {
       amountOfElements = list.length;
-    }
+    }*/
 
-    for (let i = 0; i < amountOfElements; i++) {
-      createMenuItem(menuGrid, type, list, i);
+    for (let i = 0; i < list.length; i++) {
+      if (i < 4) {
+        createMenuItem(menuGrid, type, list, i, false);
+      } else {
+        createMenuItem(menuGrid, type, list, i, true);
+      }
     }
 
     if (window.innerWidth <= 768 && list.length > 4) {
@@ -149,26 +156,24 @@ loadBtn.addEventListener("click", () => {
     for (let i = 0; i < hiddenItems.length; i++) {
       hiddenItems[i].classList.remove("menu-item_hidden");
     }
-  } else {
+  }
+  /* else {
     for (let i = list.length - amountOfElements - 1; i < list.length; i++) {
       createMenuItem(menuGrid, type, list, i);
     }
-  }
+  }*/
 
   openedMenu = true;
-
-  menuItems = document.querySelectorAll(".menu-item");
-  createSpecificModal(menuItems);
 });
 
 function changeWithResize() {
   let menuItem = document.querySelectorAll(".menu-item");
 
-  if (window.innerWidth <= 768 && menuItem.length > 4 && !openedMenu) {
+  /* if (window.innerWidth <= 768 && menuItem.length > 4 && !openedMenu) {
     for (let i = 4; i < menuItem.length; i++) {
       menuItem[i].classList.add("menu-item_hidden");
     }
-  }
+  } */
 
   let type = document.querySelector(".active").innerText.toLowerCase();
   let list;
@@ -183,11 +188,11 @@ function changeWithResize() {
       list = dessertsList;
   }
 
-  if (window.innerWidth > 768 && list.length > 4 && menuItem.length < 5) {
+  /* if (window.innerWidth > 768 && list.length > 4 && menuItem.length < 5) {
     for (let i = 4; i < list.length; i++) {
       createMenuItem(menuGrid, type, list, i);
     }
-  }
+  } */
 
   if (window.innerWidth <= 768 && !openedMenu && list.length > 4) {
     if (loadBtn.classList.contains("circle-btn_disabled")) {
@@ -198,8 +203,6 @@ function changeWithResize() {
       loadBtn.classList.add("circle-btn");
     }
   }
-
-  menuItems = document.querySelectorAll(".menu-item");
 }
 
 window.onresize = changeWithResize;
