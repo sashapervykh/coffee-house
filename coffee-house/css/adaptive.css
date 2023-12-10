@@ -69,15 +69,11 @@
     background-size: contain;
   }
 
-  .menu-item_hidden {
-    display: none;
-  }
-
   .menu-wrapper {
     margin-top: 40px;
     display: grid;
     grid-template-columns: repeat(3, minmax(315px, 450px));
-    grid-template-rows: 506px 506px;
+    grid-template-rows: repeat(auto, 506px);
     column-gap: 0px;
     row-gap: 40px;
   }
@@ -173,10 +169,6 @@
     row-gap: 40px;
   }
 
-  .menu-item_hidden-2 {
-    display: none;
-  }
-
   .video {
     left: -20%;
   }
@@ -231,24 +223,6 @@
     margin-left: 0px;
     margin-top: 0px;
     margin-bottom: 85px;
-  }
-
-  .circle-btn {
-    display: block;
-    width: 60px;
-    height: 58px;
-    border: 1px solid #665f55;
-    border-radius: 100px;
-    margin-top: 39px;
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-  }
-
-  .circle-svg {
-    position: absolute;
-    top: 17px;
-    left: 17px;
   }
 }
 
@@ -328,6 +302,28 @@
     margin-top: -2px;
     transform: rotate(-45deg);
     transition: transform 0.5s;
+  }
+
+  .menu-item_hidden {
+    display: none;
+  }
+
+  .circle-btn {
+    display: block;
+    width: 60px;
+    height: 58px;
+    border: 1px solid #665f55;
+    border-radius: 100px;
+    margin-top: 39px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .circle-svg {
+    position: absolute;
+    top: 17px;
+    left: 17px;
   }
 }
 */ @media (max-width: 739px) {

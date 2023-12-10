@@ -73,7 +73,7 @@
   margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(4, 310px);
-  grid-template-rows: 506px 506px;
+  grid-template-rows: repeat(auto, 506px);
   column-gap: 40px;
   row-gap: 40px;
 }
@@ -125,5 +125,9 @@
 }
 
 .circle-btn {
+  display: none;
+}
+
+.circle-btn_disabled {
   display: none;
 }

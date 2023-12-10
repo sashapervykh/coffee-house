@@ -107,7 +107,7 @@ a {
   width: 100vw;
   height: 100vh;
   background-color: #e1d4c9;
-  transform: translateX(100%);
+  transform: translateX(150%);
   transition: transform 0.5s;
   z-index: 10;
 }
