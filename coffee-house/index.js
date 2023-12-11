@@ -8,6 +8,7 @@ let bothLines = document.querySelector(".menu-btn_line");
 let body = document.querySelector("body");
 let burgerLink = document.querySelectorAll(".burger-text");
 let slider = document.querySelector(".slider-wrapper");
+let prodWrapper = document.querySelector(".prod-wrapper");
 let nextBtn = document.querySelector(".next");
 let prevBtn = document.querySelector(".prev");
 let sliderPosition = 0;
@@ -74,6 +75,19 @@ function changeToRight() {
   contrLines[contrLineIdx].classList.add("active-line");
 }
 
+function changeToLeft() {
+  contrLines[contrLineIdx].classList.remove("active-line");
+  if (sliderPosition === 0) {
+    sliderPosition = (slider.offsetWidth * 2) / 3;
+    contrLineIdx = 2;
+  } else {
+    sliderPosition = sliderPosition - slider.offsetWidth / 3;
+    contrLineIdx--;
+  }
+  slider.style.transform = "translateX(-" + sliderPosition + "px)";
+  contrLines[contrLineIdx].classList.add("active-line");
+}
+
 let darkLines = document.querySelector(".dark-line");
 
 /* function changeDarkLine(darkLines) {
@@ -82,68 +96,80 @@ let darkLines = document.querySelector(".dark-line");
 
 changeDarkLine(darkLines); */
 
-const changeSlideInterval = setInterval(changeToRight, 5000);
+let isActive = true;
 
-changeSlideInterval();
-/* let initialPosition;
-let firstPosition;
-let secondPosition;
-let finalPosition;
-let swipeStep;
+const changeSlideInterval = setInterval(function () {
+  if (isActive) {
+    changeToRight();
+  }
+}, 5000);
 
-function beginSwipe(event) {
-  initialPosition = event.clientX;
-  slider.style.transition = "";
-  /*document.addEventListener('touchmove', swipeAction);
-  document.addEventListener('touchend', swipeEnd);*/
-/* document.addEventListener("mousemove", continueSwipe(event));
-  document.addEventListener("mouseup", finishSwipe);
-}
-/*
-function continueSwipe(event) {
-  swipeStep = slider.style.transform.match(/[-0-9.]+(?=px)/);
-  secondPosition = firstPosition - event.clientX;
-  firstPosition = event.clientX;
-  slider.style.transform = `translateX(${swipeStep - secondPosition}px)`;
-}
-
-slider.addEventListener("click", (event) => {
-  beginSwipe(event);
-  continueSwipe(event);
+slider.addEventListener("mouseover", () => {
+  isActive = false;
 });
 
-function finishSwipe() {
-  finalPosition = initialPosition - firstPosition;
+slider.addEventListener("mouseout", () => {
+  isActive = true;
+});
 
-  // document.removeEventListener("touchmove", swipeAction);
-  document.removeEventListener("mousemove", continueSwipe);
-  // document.removeEventListener("touchend", swipeEnd);
-  document.removeEventListener("mouseup", finishSwipe);
+changeSlideInterval;
 
-  if (initialPosition < firstPosition) {
-    contrLines[contrLineIdx].classList.remove("active-line");
-    if (sliderPosition >= (slider.offsetWidth * 2) / 3) {
-      sliderPosition = 0;
-      contrLineIdx = 0;
-    } else {
-      sliderPosition = sliderPosition + slider.offsetWidth / 3;
-      contrLineIdx++;
-    }
-    slider.style.transform = "translateX(-" + sliderPosition + "px)";
-    contrLines[contrLineIdx].classList.add("active-line");
-    console.log(sliderPosition);
-  } else if (posInit > posX1) {
-    contrLines[contrLineIdx].classList.remove("active-line");
-    if (sliderPosition >= (slider.offsetWidth * 2) / 3) {
-      sliderPosition = 0;
-      contrLineIdx = 0;
-    } else {
-      sliderPosition = sliderPosition + slider.offsetWidth / 3;
-      contrLineIdx++;
-    }
-    slider.style.transform = "translateX(-" + sliderPosition + "px)";
-    contrLines[contrLineIdx].classList.add("active-line");
-    console.log(sliderPosition);
-  }
+let initialPosition;
+let finalPosition;
+
+function beginMouseClick(event) {
+  initialPosition = event.clientX;
+  console.log("Initial:", initialPosition);
 }
-*/
+
+function finishMouseClick(event) {
+  finalPosition = event.clientX;
+  console.log("Final:", finalPosition);
+  if (initialPosition !== null) {
+    if (initialPosition < finalPosition) {
+      changeToLeft();
+    } else if (initialPosition > finalPosition) {
+      changeToRight();
+    }
+  }
+
+  initialPosition = null;
+}
+
+prodWrapper.addEventListener("mousedown", (event) => {
+  beginMouseClick(event);
+});
+
+prodWrapper.addEventListener("mouseup", (event) => {
+  finishMouseClick(event);
+});
+
+let initialSwipePosition;
+let finalSwipePosition;
+
+function beginSwipe(event) {
+  initialSwipePosition = event.touches[0].clientX;
+}
+
+function finishSwipe(event) {
+  console.log(event);
+  finalSwipePosition = event.changedTouches[0].clientX;
+
+  if (initialSwipePosition !== null) {
+    if (initialSwipePosition < finalSwipePosition) {
+      changeToLeft();
+    } else if (initialSwipePosition > finalSwipePosition) {
+      changeToRight();
+    }
+  }
+
+  initialSwipePosition = null;
+}
+
+prodWrapper.addEventListener("touchstart", (event) => {
+  beginSwipe(event);
+});
+
+prodWrapper.addEventListener("touchend", (event) => {
+  finishSwipe(event);
+});
