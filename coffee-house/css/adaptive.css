@@ -382,13 +382,22 @@
     display: none;
   }
 
+  .prod-wrapper {
+    width: 91.5vw;
+  }
   .prod-card {
     margin-top: -5px;
     max-width: 480px;
+    width: 91vw;
+  }
+
+  .slider-window {
     width: 100%;
   }
 
-  .coffee-img {
+  .coffee-img,
+  .coffee-img-2,
+  .coffee-img-3 {
     max-width: 480px;
     width: 100%;
     min-height: 348px;

@@ -143,14 +143,36 @@
             </svg>
           </div>
           <div class="prod-wrapper">
-            <div class="prod-card">
-              <div class="coffee-img"></div>
-              <div class="coffee-name coffee-font">S’mores Frappuccino</div>
-              <div class="description">
-                This new drink takes an espresso and mixes it with brown sugar
-                and cinnamon before being topped with oat milk.
+            <div class="slider-window">
+              <div class="slider-wrapper">
+                <div class="prod-card">
+                  <div class="coffee-img"></div>
+                  <div class="coffee-name coffee-font">S’mores Frappuccino</div>
+                  <div class="description">
+                    This new drink takes an espresso and mixes it with brown
+                    sugar and cinnamon before being topped with oat milk.
+                  </div>
+                  <div class="coffee-price coffee-font">$5.50</div>
+                </div>
+                <div class="prod-card">
+                  <div class="coffee-img-2"></div>
+                  <div class="coffee-name coffee-font">Caramel Macchiato</div>
+                  <div class="description">
+                    Fragrant and unique classic espresso with rich
+                    caramel-peanut syrup, with cream under whipped thick foam.
+                  </div>
+                  <div class="coffee-price coffee-font">$5.00</div>
+                </div>
+                <div class="prod-card">
+                  <div class="coffee-img-3"></div>
+                  <div class="coffee-name coffee-font">Ice coffee</div>
+                  <div class="description">
+                    A popular summer drink that tones and invigorates. Prepared
+                    from coffee, milk and ice.
+                  </div>
+                  <div class="coffee-price coffee-font">$4.50</div>
+                </div>
               </div>
-              <div class="coffee-price coffee-font">$5.50</div>
             </div>
           </div>
           <div class="btn next">
@@ -172,9 +194,11 @@
           </div>
         </div>
         <div class="controls">
-          <div class="contr-line active-line"></div>
-          <div class="contr-line"></div>
-          <div class="contr-line"></div>
+          <div id="#ContrLine1" class="contr-line active-line">
+            <div class="dark-line"></div>
+          </div>
+          <div id="#ContrLine2" class="contr-line"></div>
+          <div id="#ContrLine3" class="contr-line"></div>
         </div>
       </section>
       <section id="About" class="about">
@@ -468,6 +492,5 @@
     </footer>
 
     <script src="./index.js" type="module"></script>
-    <script src="./carousel.js" type="module"></script>
   </body>
 </html>

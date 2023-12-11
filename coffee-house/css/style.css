@@ -270,10 +270,22 @@ h2 {
   margin-left: 41px;
 }
 
-.prod-card {
+.slider-window {
   width: 480px;
   margin: 0 auto;
+  overflow: hidden;
+}
+
+.slider-wrapper {
+  display: flex;
+  width: fit-content;
+  transition: transform 1s;
+}
+
+.prod-card {
+  width: 480px;
   text-align: center;
+  margin-right: 100px;
 }
 
 .coffee-img {
@@ -283,6 +295,23 @@ h2 {
   height: 480px;
   background-size: cover;
 }
+
+.coffee-img-2 {
+  margin-top: 5px;
+  background-image: url(../assets/home/coffee-slider-2.png);
+  width: 480px;
+  height: 480px;
+  background-size: cover;
+}
+
+.coffee-img-3 {
+  margin-top: 5px;
+  background-image: url(../assets/home/coffee-slider-3.png);
+  width: 480px;
+  height: 480px;
+  background-size: cover;
+}
+
 .coffee-name {
   margin-top: 23px;
 }
@@ -318,11 +347,18 @@ h2 {
 
 .contr-line {
   width: 37px;
-  border: 2px solid #c1b6ad;
+  height: 4px;
+  background-color: #c1b6ad;
 }
 
+/* .dark-line {
+  width: 0px;
+  height: 100%;
+  background-color: yellow;
+} */
+
 .active-line {
-  border-color: #665f55;
+  background-color: #665f55;
 }
 
 .about {
