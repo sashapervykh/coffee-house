@@ -12,12 +12,8 @@ let prodWrapper = document.querySelector(".prod-wrapper");
 let nextBtn = document.querySelector(".next");
 let prevBtn = document.querySelector(".prev");
 let sliderPosition = 0;
-/* 
-let contrLine2 = document.getElementById("#ContrLine3");
-let contrLine3 = document.getElementById("#ContrLine3");*/
 let contrLines = document.querySelectorAll(".contr-line");
 let contrLineIdx = 0;
-let contrLine1 = document.getElementById("#ContrLine1");
 menuBtn.addEventListener("click", () => {
   burgerMenu.classList.toggle("burger-menu__active");
   lineOne.classList.toggle("line-1_crossed");
@@ -37,33 +33,15 @@ burgerLink.forEach((elem) => {
 });
 
 nextBtn.addEventListener("click", () => {
-  contrLines[contrLineIdx].classList.remove("active-line");
-  if (sliderPosition >= (slider.offsetWidth * 2) / 3) {
-    sliderPosition = 0;
-    contrLineIdx = 0;
-  } else {
-    sliderPosition = sliderPosition + slider.offsetWidth / 3;
-    contrLineIdx++;
-  }
-  slider.style.transform = "translateX(-" + sliderPosition + "px)";
-  contrLines[contrLineIdx].classList.add("active-line");
+  changeToRight();
 });
 
 prevBtn.addEventListener("click", () => {
-  contrLines[contrLineIdx].classList.remove("active-line");
-  if (sliderPosition === 0) {
-    sliderPosition = (slider.offsetWidth * 2) / 3;
-    contrLineIdx = 2;
-  } else {
-    sliderPosition = sliderPosition - slider.offsetWidth / 3;
-    contrLineIdx--;
-  }
-  slider.style.transform = "translateX(-" + sliderPosition + "px)";
-  contrLines[contrLineIdx].classList.add("active-line");
+  changeToLeft();
 });
 
 function changeToRight() {
-  contrLines[contrLineIdx].classList.remove("active-line");
+  darkLines[contrLineIdx].style.width = `0px`;
   if (sliderPosition >= (slider.offsetWidth * 2) / 3) {
     sliderPosition = 0;
     contrLineIdx = 0;
@@ -76,7 +54,7 @@ function changeToRight() {
 }
 
 function changeToLeft() {
-  contrLines[contrLineIdx].classList.remove("active-line");
+  darkLines[contrLineIdx].style.width = `0px`;
   if (sliderPosition === 0) {
     sliderPosition = (slider.offsetWidth * 2) / 3;
     contrLineIdx = 2;
@@ -88,21 +66,37 @@ function changeToLeft() {
   contrLines[contrLineIdx].classList.add("active-line");
 }
 
-let darkLines = document.querySelector(".dark-line");
+let darkLines = document.querySelectorAll(".dark-line");
 
-/* function changeDarkLine(darkLines) {
-  darkLines.style.width = `${darkLines.offsetWidth + 7.4}px`;
+function changeDarkLine() {
+  if (darkLines[contrLineIdx].offsetWidth < 37) {
+    darkLines[contrLineIdx].style.width = `${
+      darkLines[contrLineIdx].offsetWidth + 3
+    }px`;
+    console.log(contrLineIdx);
+  } else {
+    changeToRight();
+    console.log(contrLineIdx);
+  }
 }
 
-changeDarkLine(darkLines); */
+const changeBarInterval = setInterval(function () {
+  if (isActive) {
+    changeDarkLine();
+  }
+}, 363);
+
+changeDarkLine(darkLines[0]);
 
 let isActive = true;
 
-const changeSlideInterval = setInterval(function () {
-  if (isActive) {
-    changeToRight();
-  }
-}, 5000);
+slider.addEventListener("touchstart", () => {
+  isActive = false;
+});
+
+slider.addEventListener("touchend", () => {
+  isActive = true;
+});
 
 slider.addEventListener("mouseover", () => {
   isActive = false;
@@ -111,8 +105,6 @@ slider.addEventListener("mouseover", () => {
 slider.addEventListener("mouseout", () => {
   isActive = true;
 });
-
-changeSlideInterval;
 
 let initialPosition;
 let finalPosition;

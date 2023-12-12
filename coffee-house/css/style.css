@@ -351,13 +351,9 @@ h2 {
   background-color: #c1b6ad;
 }
 
-/* .dark-line {
+.dark-line {
   width: 0px;
   height: 100%;
-  background-color: yellow;
-} */
-
-.active-line {
   background-color: #665f55;
 }
 
