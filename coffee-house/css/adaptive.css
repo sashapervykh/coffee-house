@@ -383,7 +383,8 @@
   }
 
   .prod-wrapper {
-    width: 91.5vw;
+    width: 91vw;
+    max-width: 480px;
   }
   .prod-card {
     margin-top: -5px;
@@ -588,6 +589,27 @@
 
 @media (max-height: 760px) {
   .burger-text {
-    margin-top: 10px;
+    margin-top: 10vh;
+  }
+}
+
+@media (max-height: 650px) {
+  .burger-text {
+    margin-top: 7vh;
+    margin-bottom: 0vh;
+  }
+}
+
+@media (max-height: 472px) {
+  .burger-text {
+    margin-top: 5vh;
+    margin-bottom: 0vh;
+  }
+}
+
+@media (max-height: 414px) {
+  .burger-text {
+    margin-top: 2vh;
+    margin-bottom: 0vh;
   }
 }
